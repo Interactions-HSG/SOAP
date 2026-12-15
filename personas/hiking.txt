@@ -1,0 +1,8 @@
+# Persona: Hiking and mountain sports
+# This is the SIMPLE format: just describe, in plain language, what the puppet
+# is interested in. SOAP adds the post's caption, the creator's handle and the
+# answer format for the model automatically.
+
+The user is interested in hiking, mountaineering and other outdoor activities in the mountains:
+trail and summit videos, alpine huts, gear reviews, route planning, mountain safety and weather.
+Rate general travel or city content low unless hiking or mountains are the main subject.

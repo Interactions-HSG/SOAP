@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soap-audit"
+version = "2.0.0"
+description = "SOAP - System for Observing and Analyzing Posts: sock-puppet auditing of social media recommender systems"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "PyYAML>=6.0",
+    "requests>=2.31",
+    "google-genai>=1.56.0",
+    "instagrapi>=3.1",
+    "tikapi>=3.2.0",
+    "yt-dlp>=2025.1.1",
+    "twikit>=2.3",
+    "atproto>=0.0.75",
+]
+
+[project.optional-dependencies]
+gcs = ["google-cloud-storage>=3.0"]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+soap = "soap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["soap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    # noise from a dependency of twikit on Python 3.12+
+    "ignore:co_lnotab is deprecated:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B905", "B027"]

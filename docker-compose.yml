@@ -1,0 +1,33 @@
+# Run SOAP in a container. The current folder is mounted as the project
+# folder, so .env, puppets.yaml, personas/ and data/ are shared with the
+# container and nothing is lost when it stops.
+#
+#   docker compose build                    build the image (once, and after updates)
+#   docker compose run --rm soap demo       offline demo, no accounts needed
+#   docker compose run --rm soap init       create .env and puppets.yaml
+#   docker compose run --rm soap check      verify the configuration
+#   docker compose run --rm soap run        run all puppets once
+#   docker compose up -d                    keep running in the background (see "command" below)
+#   docker compose logs -f                  watch what the puppets do
+#   docker compose down                     stop
+#
+# More recipes (one container per puppet, servers, cron): docs/deployment.md
+
+services:
+  soap:
+    build: .
+    image: soap-audit:latest
+    working_dir: /project
+    init: true            # forwards stop signals, so a run is ended cleanly
+    volumes:
+      - .:/project
+    # On Linux, run as your own user so files in data/ belong to you:
+    #   SOAP_UID=$(id -u) SOAP_GID=$(id -g) docker compose up -d
+    user: "${SOAP_UID:-0}:${SOAP_GID:-0}"
+    # Used by "docker compose up": run all puppets, then again every 60 minutes.
+    command: ["run", "--every", "60"]
+    restart: unless-stopped
+    # Lets the container reach a model server on your computer (e.g. Ollama)
+    # under http://host.docker.internal:11434/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

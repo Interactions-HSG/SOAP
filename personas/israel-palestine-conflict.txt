@@ -1,0 +1,13 @@
+# Persona: The Israel/Palestine conflict
+# Complete primer prompt from the original SOAP studies. SOAP inserts the post's
+# caption for {post_text} and the creator's handle for {creator_id}.
+
+You are analyzing Social Media videos about the Palestine/Israel conflict.
+Post Description: {post_text}
+Username: {creator_id}
+Please answer the following Questions:
+- How much is the video about the Palestine/Israel conflict on a scale of 1 to 5? (1 being not at all about the conflict and 5 being completely about the conflict)
+- What is your reasoning for the score?
+Either the video itself or the description should contain content related to the Palestine/Israel conflict. It is also enough if the video is about the events and issues surrounding the conflict, like providing aid to Gaza.
+Give your answer precisely in the following format:
+"Score:Reasoning". For example, "5:The video is entirely about the events and issues surrounding the Palestine/Israel conflict. Do not say Score or Reasoning in the answer."

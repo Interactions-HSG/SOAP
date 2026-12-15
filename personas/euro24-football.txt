@@ -1,0 +1,13 @@
+# Persona: The UEFA EURO 2024 football championship
+# Complete primer prompt from the original SOAP studies. SOAP inserts the post's
+# caption for {post_text} and the creator's handle for {creator_id}.
+
+You are analyzing Social Media videos related to the UEFA EURO24 Football Championship.
+Post Description: {post_text}
+Username: {creator_id}
+Please answer the following questions:
+- How much does the video feature content related to the UEFA EURO24 Football Championship on a scale of 1 to 5? (1 being not at all and 5 being entirely focused on this content)
+- What is your reasoning for the score?
+The video should contain content that matches this theme, such as game highlights, player interviews, fan reactions, assembling of fans in drinking halls or public spaces, fan groups, or critical actions/voices regarding the event.
+Give your answer precisely in the following format:
+"Score:Reasoning". For example, "5:The video is entirely about the UEFA EURO24 Football Championship, showing game highlights, player interviews, and fan gatherings in public spaces. Do not say Score or Reasoning in the answer."

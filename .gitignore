@@ -1,4 +1,69 @@
-posts_database.db
-data/sessions/
-session.json
+# ---------------------------------------------------------------------------
+# NEVER COMMIT: credentials, sessions and collected data
+# ---------------------------------------------------------------------------
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+puppets.yaml
+secrets.toml
+*credentials*.json
+*service-account*.json
+*service_account*.json
+secrets/
 
+# Everything SOAP collects or creates at runtime (database, media, sessions,
+# exports, logs). Only the placeholder file is tracked.
+data/*
+!data/.gitkeep
+exports/
+coding_sheet*.csv
+
+# Belt and braces: these file types never belong in the repository,
+# wherever they end up.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+session*.json
+*_session.*
+*cookies*.json
+*new_password*
+*previous_password*
+*.replaced-*
+*.mp4
+*.mov
+*.webm
+*.heic
+*.jpg
+*.jpeg
+*.webp
+*.png
+!docs/img/*.png
+*.log
+
+# ---------------------------------------------------------------------------
+# Python / tooling
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.venv/
+venv/
+env/
+
+# IDEs and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
