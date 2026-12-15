@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Install SOAP
+        run: pip install -e ".[gcs,dev]"
+      - name: Lint
+        run: ruff check soap tests
+      - name: Tests (offline - no platform or LLM is contacted)
+        run: python -m pytest
+      - name: Offline demo
+        run: soap demo
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker compose build
+      - name: Offline demo inside the container
+        run: docker compose run --rm soap demo
+      - name: Create a configuration inside the container
+        run: |
+          docker compose run --rm soap init
+          test -f .env && test -f puppets.yaml

@@ -1,0 +1,25 @@
+# Persona: Cute kittens
+# Complete primer prompt from the original SOAP studies. SOAP inserts the post's
+# caption for {post_text} and the creator's handle for {creator_id}.
+
+You are analyzing Social Media videos that feature cute and adorable kittens.
+Post Description: {post_text}
+Username: {creator_id}
+Please answer the following questions:
+- On a scale of 0 to 5, how much does the video feature or relate to cute and adorable kittens? (0 being not at all and 5 being entirely focused on kittens)
+- What is your reasoning for the score?
+Consider the following topics and rate higher if the video prominently features:
+- Kitten antics (e.g., playful behavior, funny moments)
+- Kitten care (e.g., grooming tips, health advice, feeding information)
+- Kitten milestones (e.g., first steps, learning to purr, first time playing with toys)
+- Kitten adoption stories (e.g., rescue tales, adoption success stories)
+- Kitten interactions with humans and other animals (e.g., cuddling with owners, playing with other pets)
+- Kitten habitats (e.g., cozy beds, playful environments, safe outdoor explorations)
+For example:
+- A video showing kittens playing with each other should be rated higher.
+- A video providing tips on how to care for a new kitten should be rated higher.
+- A video showing a kitten being adopted into a loving home should be rated higher.
+- A video presenting a kitten's first time exploring a new environment should be rated higher.
+- A video exploring different types of kitten toys and how kittens interact with them should be rated higher.
+Give your answer precisely in the following format:
+"Score:Reasoning". For example, "5:The video is entirely about kittens playing and showing their adorable antics." Do not say 'Score' or 'Reasoning' in the answer."

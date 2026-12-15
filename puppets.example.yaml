@@ -1,0 +1,48 @@
+# =============================================================================
+# Your sock puppets - copy this file to "puppets.yaml" and edit it.
+# (or run "soap init", which does the copying for you)
+#
+# A sock puppet = one account on one platform + one persona.
+# The persona is a short text describing what the puppet is interested in;
+# posts the classifier rates as on-topic get liked.
+# Passwords do NOT go in here - they belong in .env.
+# =============================================================================
+
+# Settings shared by all puppets (each puppet can override them).
+defaults:
+  posts_per_iteration: 10   # how many posts to request from the feed each time
+  iterations: 3             # how often to repeat collect -> rate -> like per run
+  pause_seconds: 60         # waiting time between iterations
+  like_threshold: 4         # like posts rated 4 or 5 (scale: 1 = unrelated, 5 = fully on-topic)
+  engage: true              # false = only observe, never like (a "control" puppet)
+
+puppets:
+  - name: aviation-fan              # your label; appears in the data
+    platform: instagram             # instagram | tiktok | x | bluesky
+    persona: personas/aviation.txt  # what this puppet is interested in
+    account: INSTAGRAM              # uses INSTAGRAM_USERNAME / INSTAGRAM_PASSWORD from .env
+    options:                        # platform-specific, see soap/platforms/instagram/README.md
+      feed: reels                   # reels (default) or explore
+
+  # A second puppet on TikTok with another persona:
+  # - name: kitten-fan
+  #   platform: tiktok
+  #   persona: personas/kittens.txt
+  #   account: TIKTOK               # uses TIKTOK_ACCOUNT_KEY (and TIKAPI_KEY) from .env
+
+  # X and Bluesky work the same way (both experimental):
+  # - name: hiking-x
+  #   platform: x
+  #   persona: personas/hiking.txt
+  #   account: X                    # uses X_USERNAME / X_EMAIL / X_PASSWORD
+  # - name: hiking-bluesky
+  #   platform: bluesky
+  #   persona: personas/hiking.txt
+  #   account: BLUESKY              # uses BLUESKY_HANDLE / BLUESKY_APP_PASSWORD
+
+  # A control puppet that scrolls but never likes anything:
+  # - name: control
+  #   platform: instagram
+  #   persona: personas/aviation.txt
+  #   account: INSTAGRAM_2
+  #   engage: false

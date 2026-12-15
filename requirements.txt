@@ -1,0 +1,3 @@
+# Installs SOAP and everything it needs (the list of packages lives in pyproject.toml).
+#   pip install -r requirements.txt
+-e .[gcs]

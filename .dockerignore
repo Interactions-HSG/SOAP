@@ -1,0 +1,27 @@
+# Keep secrets and collected data out of the image.
+.env
+.env.*
+!.env.example
+puppets.yaml
+data/
+exports/
+*.db
+session*.json
+*cookies*.json
+*credentials*.json
+secrets/
+coding_sheet*.csv
+
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+tests/
+docs/
